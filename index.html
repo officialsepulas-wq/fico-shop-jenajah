@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Perlengkapan Jenazah - Kain Kafan & Keperluan Pemakaman</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background-color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #3498db;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><rect fill="%2334495e" width="1200" height="400"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .products {
+            padding: 3rem 0;
+        }
+
+        .products h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            color: #2c3e50;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-info p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            color: #27ae60;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-success {
+            background-color: #27ae60;
+        }
+
+        .btn-success:hover {
+            background-color: #229954;
+        }
+
+        .cart-icon {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: #e74c3c;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #fff;
+            color: #e74c3c;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .close {
+            font-size: 2rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-total {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: right;
+            margin-top: 1rem;
+            color: #27ae60;
+        }
+
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .info-section {
+            background-color: white;
+            padding: 3rem 0;
+            margin-top: 2rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .info-card {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .info-card h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🕌 Toko Perlengkapan Jenazah
+            toko ficonoo</h1>
+            <p>Melayani dengan penuh kehormatan dan kasih sayang seperti sayang ku padamu❤❤</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#products">Produk</a></li>
+            <li><a href="#info">Informasi</a></li>
+            <li><a href="#contact">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero" id="home">
+        <h2>Perlengkapan Jenazah Berkualitas</h2>
+        <p>Menyediakan kain kafan, perlengkapan pemakaman, dan kebutuhan lainnya</p>
+    </div>
+
+    <section class="products" id="products">
+        <div class="container">
+            <h2>Produk Kami</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image">🧵</div>
+                    <div class="product-info">
+                        <h3>Kain Kafan Putih Standar</h3>
+                        <p>Kain kafan putih berkualitas tinggi, lembut dan menyerap. Ukuran standar untuk dewasa.</p>
+                        <div class="price">Rp 150.000</div>
+                        <button class="btn btn-success" onclick="addToCart('Kain Kafan Putih Standar', 150000)">Tambah ke Keranjang</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">✨</div>
+                    <div class="product-info">
+                        <h3>Kain Kafan Premium</h3>
+                        <p>Kain kafan premium dengan kualitas terbaik, jahitan rapi dan bahan berkualitas tinggi.</p>
+                        <div class="price">Rp 250.000</div>
+                        <button class="btn btn-success" onclick="addToCart('Kain Kafan Premium', 250000)">Tambah ke Keranjang</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">👶</div>
+                    <div class="product-info">
+                        <h3>Kain Kafan Anak</h3>
+                        <p>Kain kafan khusus untuk anak-anak dengan ukuran yang sesuai.</p>
+                        <div class="price">Rp 100.000</div>
+                        <button class="btn btn-success" onclick="addToCart('Kain Kafan Anak', 100000)">Tambah ke Keranjang</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">🧴</div>
+                    <div class="product-info">
+                        <h3>Parfum Jenazah</h3>
+                        <p>Parfum khusus jenazah dengan aroma khas yang lembut dan menenangkan.</p>
+                        <div class="price">Rp 75.000</div>
+                        <button class="btn btn-success" onclick="addToCart('Parfum Jenazah', 75000)">Tambah ke Keranjang</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">🧼</div>
+                    <div class="product-info">
+                        <h3>Sabun Khusus Jenazah</h3>
+                        <p>Sabun khusus untuk memandikan jenazah sesuai syariat Islam.</p>
+                        <div class="price">Rp 50.000</div>
+                        <button class="btn btn-success" onclick="addToCart('Sabun Khusus Jenazah', 50000)">Tambah ke Keranjang</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">📦</div>
+                    <div class="product-info">
+                        <h3>Paket Lengkap Pemakaman</h3>
+                        <p>Paket lengkap berisi kain kafan, parfum, sabun, dan perlengkapan lainnya.</p>
+                        <div class="price">Rp 450.000</div>
+                        <button class="btn btn-success" onclick="addToCart('Paket Lengkap Pemakaman', 450000)">Tambah ke Keranjang</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-section" id="info">
+        <div class="container">
+            <h2 style="text-align: center; color: #2c3e50; margin-bottom: 2rem;">Mengapa Memilih Kami?</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>✅ Berkualitas Tinggi</h3>
+                    <p>Semua produk dipilih dengan standar kualitas terbaik dan sesuai syariat Islam</p>
+                </div>
+                <div class="info-card">
+                    <h3>🚚 Pengiriman Cepat</h3>
+                    <p>Kami memahami urgensi Anda. Pengiriman cepat ke seluruh Indonesia</p>
+                </div>
+                <div class="info-card">
+                    <h3>💰 Harga Terjangkau</h3>
+                    <p>Harga yang kompetitif dan terjangkau untuk semua kalangan</p>
+                </div>
+                <div class="info-card">
+                    <h3>🤝 Pelayanan 24/7</h3>
+                    <p>Siap melayani Anda kapan saja dengan penuh empati dan profesional</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="cart-icon" onclick="openCart()">
+        🛒
+        <span class="cart-count" id="cartCount">0</span>
+    </div>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Keranjang Belanja</h2>
+                <span class="close" onclick="closeCart()">&times;</span>
+            </div>
+            <div id="cartItems"></div>
+            <div class="cart-total" id="cartTotal">Total: Rp 0</div>
+            <button class="btn" onclick="checkout()" style="width: 100%; margin-top: 1rem;">Lanjutkan ke Pembayaran</button>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <div class="container">
+            <h3>Hubungi Kami</h3>
+            <p>📱 WhatsApp: 0812-3456-7890</p>
+            <p>📧 Email: info@tokojenazah.com</p>
+            <p>📍 Alamat: Jl. nagahuta No. 123, Kota Pematangsiantar</p>
+            <p style="margin-top: 1rem;">&copy; 2024 Toko Perlengkapan Jenazah. Semua Hak Dilindungi.</p>
+        </div>
+    </footer>
+
+    <script>
+        let cart = [];
+
+        function addToCart(name, price) {
+            const item = cart.find(i => i.name === name);
+            if (item) {
+                item.quantity++;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+            updateCart();
+            alert(name + ' berhasil ditambahkan ke keranjang!');
+        }
+
+        function removeFromCart(name) {
+            cart = cart.filter(item => item.name !== name);
+            updateCart();
+        }
+
+        function updateCart() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; color: #666;">Keranjang kosong</p>';
+                cartTotal.textContent = 'Total: Rp 0';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+
+            cart.forEach(item => {
+                const subtotal = item.price * item.quantity;
+                total += subtotal;
+                html += `
+                    <div class="cart-item">
+                        <div>
+                            <strong>${item.name}</strong><br>
+                            <small>Rp ${item.price.toLocaleString('id-ID')} x ${item.quantity}</small>
+                        </div>
+                        <div>
+                            <strong>Rp ${subtotal.toLocaleString('id-ID')}</strong><br>
+                            <button class="btn" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;" onclick="removeFromCart('${item.name}')">Hapus</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            cartItems.innerHTML = html;
+            cartTotal.textContent = 'Total: Rp ' + total.toLocaleString('id-ID');
+        }
+
+        function openCart() {
+            document.getElementById('cartModal').style.display = 'block';
+        }
+
+        function closeCart() {
+            document.getElementById('cartModal').style.display = 'none';
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Keranjang belanja Anda masih kosong!');
+                return;
+            }
+
+            let message = 'Pesanan Anda:\n\n';
+            let total = 0;
+
+            cart.forEach(item => {
+                const subtotal = item.price * item.quantity;
+                total += subtotal;
+                message += `${item.name}\nJumlah: ${item.quantity}\nSubtotal: Rp ${subtotal.toLocaleString('id-ID')}\n\n`;
+            });
+
+            message += `Total: Rp ${total.toLocaleString('id-ID')}\n\nTerima kasih telah berbelanja!`;
+            alert(message);
+            cart = [];
+            updateCart();
+            closeCart();
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('cartModal');
+            if (event.target == modal) {
+                closeCart();
+            }
+        }
+    </script>
+</body>
+</html>
